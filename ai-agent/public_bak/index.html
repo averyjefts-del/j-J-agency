@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>J&J Agency — AI Agent Demo</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      color: #333;
+    }
+    .container { max-width: 800px; margin: 0 auto; padding: 40px 20px; }
+    .hero {
+      background: rgba(255,255,255,0.95); border-radius: 20px; padding: 50px 40px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.15); text-align: center;
+    }
+    h1 { font-size: 36px; color: #1a1a2e; margin-bottom: 8px; }
+    .tagline { font-size: 18px; color: #666; margin-bottom: 30px; }
+    .badge {
+      display: inline-block; background: #4F46E5; color: #fff; padding: 6px 16px;
+      border-radius: 20px; font-size: 13px; font-weight: 600; margin-bottom: 20px;
+    }
+    .features {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px; margin: 30px 0; text-align: left;
+    }
+    .feature {
+      background: #f8f9fa; border-radius: 12px; padding: 20px;
+      border-left: 4px solid #4F46E5;
+    }
+    .feature h3 { font-size: 16px; color: #1a1a2e; margin-bottom: 6px; }
+    .feature p { font-size: 13px; color: #666; line-height: 1.5; }
+    .cta-box {
+      background: #f0f0ff; border-radius: 12px; padding: 24px; margin: 30px 0;
+      border: 1px solid #e0e0ff;
+    }
+    .cta-box h3 { color: #4F46E5; margin-bottom: 8px; }
+    .cta-box p { color: #555; font-size: 14px; line-height: 1.6; }
+    .links { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 24px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 24px; border-radius: 10px; text-decoration: none;
+      font-weight: 600; font-size: 14px; transition: all 0.2s;
+    }
+    .btn-primary { background: #4F46E5; color: #fff; }
+    .btn-primary:hover { background: #4338ca; transform: translateY(-1px); }
+    .btn-secondary { background: #fff; color: #4F46E5; border: 2px solid #4F46E5; }
+    .btn-secondary:hover { background: #f0f0ff; }
+    .demo-hint {
+      margin-top: 30px; padding: 20px; background: #fffbea; border-radius: 12px;
+      border: 1px solid #fde68a; font-size: 14px; color: #92400e; line-height: 1.6;
+    }
+    footer { text-align: center; margin-top: 40px; color: rgba(255,255,255,0.6); font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="hero">
+      <div class="badge">Live Demo</div>
+      <h1>J&J Agency AI Agent</h1>
+      <p class="tagline">Your 24/7 digital employee — answering questions, qualifying leads, and booking appointments</p>
+
+      <div class="features">
+        <div class="feature">
+          <h3>💬 Instant Responses</h3>
+          <p>Answers customer questions about your business instantly, any time of day.</p>
+        </div>
+        <div class="feature">
+          <h3>🎯 Lead Qualification</h3>
+          <p>Collects name, phone, email, service interest, needs, and urgency automatically.</p>
+        </div>
+        <div class="feature">
+          <h3>📅 Appointment Booking</h3>
+          <p>Captures preferred dates/times and confirms appointments seamlessly.</p>
+        </div>
+        <div class="feature">
+          <h3>⚡ Same-Day Setup</h3>
+          <p>Configured and demo-ready in hours — see it working before you commit.</p>
+        </div>
+      </div>
+
+      <div class="cta-box">
+        <h3>🚀 Ready for your business?</h3>
+        <p>Our AI agents start at <strong>$2,000 setup + $50/month</strong>. Websites from <strong>$500 + $25/month</strong>.<br>
+        Click the chat bubble in the bottom-right corner to try the demo agent now!</p>
+      </div>
+
+      <div class="links">
+        <a href="/admin.html" class="btn btn-secondary">📊 Admin Dashboard</a>
+        <a href="#embed" class="btn btn-primary">🔌 Get Embed Code</a>
+      </div>
+
+      <div id="embed" class="demo-hint">
+        <strong>📋 Embed this widget on your site:</strong><br>
+        <code style="font-size:13px;word-break:break-all;">
+          &lt;script src="https://your-domain.com/embed.js" data-client="jj-agency"&gt;&lt;/script&gt;
+        </code>
+        <br><br>
+        <strong>Customize it:</strong><br>
+        <code style="font-size:13px;word-break:break-all;">
+          &lt;script src="https://your-domain.com/embed.js"<br>
+          &nbsp;&nbsp;data-client="your-company"<br>
+          &nbsp;&nbsp;data-color="#FF5722"<br>
+          &nbsp;&nbsp;data-welcome="Hi! How can we help?"&gt;&lt;/script&gt;
+        </code>
+      </div>
+    </div>
+    <footer>J&J Agency — AI Agents &amp; Websites for Modern Business</footer>
+  </div>
+
+  <!-- Embed the chat widget -->
+  <script src="/embed.js" data-client="jj-agency" data-color="#4F46E5"></script>
+</body>
+</html>

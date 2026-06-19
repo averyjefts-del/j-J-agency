@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>J&J Agency — Admin Dashboard</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #f0f2f5; color: #333; min-height: 100vh;
+    }
+    .header {
+      background: #1a1a2e; color: #fff; padding: 16px 24px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .header h1 { font-size: 20px; }
+    .header span { opacity: 0.6; font-size: 13px; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 24px; }
+    .tabs { display: flex; gap: 4px; margin-bottom: 24px; background: #fff; border-radius: 12px; padding: 4px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+    .tab { padding: 10px 20px; border: none; background: none; cursor: pointer; border-radius: 8px; font-size: 14px; font-weight: 500; transition: all 0.2s; }
+    .tab:hover { background: #f0f0ff; }
+    .tab.active { background: #4F46E5; color: #fff; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .card { background: #fff; border-radius: 12px; padding: 20px; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+    .card h2 { font-size: 16px; margin-bottom: 16px; color: #1a1a2e; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th { text-align: left; padding: 10px 12px; background: #f8f9fa; color: #666; font-weight: 600; border-bottom: 2px solid #e9ecef; }
+    td { padding: 10px 12px; border-bottom: 1px solid #f0f2f5; }
+    tr:hover td { background: #f8f9ff; }
+    .status { display: inline-block; padding: 3px 10px; border-radius: 10px; font-size: 11px; font-weight: 600; }
+    .status.new { background: #dbeafe; color: #1d4ed8; }
+    .status.contacted { background: #fef3c7; color: #b45309; }
+    .status.pending { background: #fef3c7; color: #b45309; }
+    .status.confirmed { background: #d1fae5; color: #047857; }
+    .status.completed { background: #e5e7eb; color: #374151; }
+    .empty { text-align: center; padding: 40px; color: #999; font-size: 14px; }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 24px; }
+    .stat { background: #fff; border-radius: 12px; padding: 20px; text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+    .stat .num { font-size: 28px; font-weight: 700; color: #4F46E5; }
+    .stat .label { font-size: 13px; color: #666; margin-top: 4px; }
+    .config-row { display: flex; align-items: center; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #f0f2f5; }
+    .config-row:last-child { border-bottom: none; }
+    .config-row label { font-size: 14px; }
+    .config-row input[type="text"] { border: 1px solid #ddd; border-radius: 6px; padding: 6px 10px; font-size: 13px; width: 200px; }
+    .config-row input[type="checkbox"] { width: 18px; height: 18px; }
+    .btn { padding: 8px 16px; border: none; border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: 500; transition: all 0.2s; }
+    .btn-primary { background: #4F46E5; color: #fff; }
+    .btn-primary:hover { background: #4338ca; }
+    .btn-danger { background: #ef4444; color: #fff; }
+    .btn-danger:hover { background: #dc2626; }
+    .btn-sm { padding: 4px 10px; font-size: 12px; }
+    .kb-form { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+    .kb-form input { flex: 1; min-width: 120px; border: 1px solid #ddd; border-radius: 6px; padding: 8px 12px; font-size: 13px; }
+    .kb-item { display: flex; justify-content: space-between; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid #f0f2f5; }
+    .kb-item:last-child { border-bottom: none; }
+    .kb-item .q { font-weight: 600; font-size: 13px; }
+    .kb-item .a { font-size: 12px; color: #666; margin-top: 2px; }
+    .note { font-size: 12px; color: #999; font-style: italic; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div>
+      <h1>📊 J&J Agency Admin</h1>
+      <span>Client: J&J Agency (jj-agency)</span>
+    </div>
+    <a href="/" style="color:#fff;text-decoration:none;font-size:13px;">← Back to Demo</a>
+  </div>
+  <div class="container">
+    <div class="tabs">
+      <button class="tab active" data-tab="leads">Leads</button>
+      <button class="tab" data-tab="appointments">Appointments</button>
+      <button class="tab" data-tab="config">Agent Config</button>
+      <button class="tab" data-tab="knowledge">Knowledge Base</button>
+    </div>
+
+    <div id="panel-leads" class="panel active">
+      <div class="stats-grid" id="lead-stats"></div>
+      <div class="card">
+        <h2>📋 All Leads</h2>
+        <div id="leads-table"><div class="empty">Loading leads...</div></div>
+      </div>
+    </div>
+
+    <div id="panel-appointments" class="panel">
+      <div class="card">
+        <h2>📅 Appointments</h2>
+        <div id="appointments-table"><div class="empty">Loading appointments...</div></div>
+      </div>
+    </div>
+
+    <div id="panel-config" class="panel">
+      <div class="card">
+        <h2>⚙️ Agent Configuration</h2>
+        <div id="config-form"></div>
+        <p class="note">Changes are saved automatically. Refresh the demo page to see updated behavior.</p>
+      </div>
+    </div>
+
+    <div id="panel-knowledge" class="panel">
+      <div class="card">
+        <h2>🧠 Knowledge Base</h2>
+        <p style="font-size:13px;color:#666;margin-bottom:16px;">Add questions and answers so your agent can answer accurately about your business.</p>
+        <div class="kb-form">
+          <input type="text" id="kb-question" placeholder="Question (e.g., What are your hours?)" />
+          <input type="text" id="kb-answer" placeholder="Answer (e.g., We're open 9-5 M-F)" />
+          <button class="btn btn-primary" onclick="addKnowledge()">Add</button>
+        </div>
+        <div id="kb-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const CLIENT_SLUG = 'jj-agency';
+    let config = {};
+
+    // Tab switching
+    document.querySelectorAll('.tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+        tab.classList.add('active');
+        document.getElementById('panel-' + tab.dataset.tab).classList.add('active');
+      });
+    });
+
+    async function api(path, opts = {}) {
+      const res = await fetch(path, {
+        headers: { 'Content-Type': 'application/json' },
+        ...opts
+      });
+      return res.json();
+    }
+
+    // Load leads
+    async function loadLeads() {
+      const leads = await api('/api/admin/' + CLIENT_SLUG + '/leads');
+      const statsHtml = `
+        <div class="stat"><div class="num">${leads.length}</div><div class="label">Total Leads</div></div>
+        <div class="stat"><div class="num">${leads.filter(l => l.urgency === 'Immediate' || l.urgency === 'immediate').length}</div><div class="label">Urgent</div></div>
+        <div class="stat"><div class="num">${leads.filter(l => l.service_interest && l.service_interest.toLowerCase().includes('ai')).length}</div><div class="label">AI Agent Interest</div></div>
+        <div class="stat"><div class="num">${leads.filter(l => l.service_interest && (l.service_interest.toLowerCase().includes('web') || l.service_interest.toLowerCase().includes('site'))).length}</div><div class="label">Website Interest</div></div>
+      `;
+      document.getElementById('lead-stats').innerHTML = statsHtml;
+
+      if (leads.length === 0) {
+        document.getElementById('leads-table').innerHTML = '<div class="empty">No leads yet. Try the chat widget on the demo page!</div>';
+        return;
+      }
+
+      let html = `<table><thead><tr><th>Name</th><th>Contact</th><th>Service</th><th>Needs</th><th>Urgency</th><th>Date</th></tr></thead><tbody>`;
+      leads.forEach(l => {
+        html += `<tr>
+          <td><strong>${l.name || '—'}</strong></td>
+          <td>${l.email ? l.email + '<br>' : ''}${l.phone || ''}</td>
+          <td>${l.service_interest || '—'}</td>
+          <td>${l.needs ? l.needs.substring(0, 60) : '—'}</td>
+          <td><span class="status ${(l.urgency || '').toLowerCase()}">${l.urgency || '—'}</span></td>
+          <td style="font-size:12px;color:#999;">${new Date(l.created_at).toLocaleDateString()}</td>
+        </tr>`;
+      });
+      html += '</tbody></table>';
+      document.getElementById('leads-table').innerHTML = html;
+    }
+
+    // Load appointments
+    async function loadAppointments() {
+      const appointments = await api('/api/admin/' + CLIENT_SLUG + '/appointments');
+      if (appointments.length === 0) {
+        document.getElementById('appointments-table').innerHTML = '<div class="empty">No appointments booked yet.</div>';
+        return;
+      }
+      let html = `<table><thead><tr><th>Name</th><th>Contact</th><th>Service</th><th>Date/Time</th><th>Status</th></tr></thead><tbody>`;
+      appointments.forEach(a => {
+        html += `<tr>
+          <td><strong>${a.name || '—'}</strong></td>
+          <td>${a.email || ''} ${a.phone || ''}</td>
+          <td>${a.service || '—'}</td>
+          <td>${a.preferred_date || ''} ${a.preferred_time || ''}</td>
+          <td><span class="status ${a.status}">${a.status}</span></td>
+        </tr>`;
+      });
+      html += '</tbody></table>';
+      document.getElementById('appointments-table').innerHTML = html;
+    }
+
+    // Load config
+    async function loadConfig() {
+      const client = await api('/api/client/' + CLIENT_SLUG);
+      config = client.config || {};
+      let html = '';
+      const fields = [
+        { key: 'companyName', label: 'Company Name', type: 'text' },
+        { key: 'welcomeMessage', label: 'Welcome Message', type: 'text' },
+        { key: 'primaryColor', label: 'Widget Color', type: 'text' },
+        { key: 'askName', label: 'Ask for Name', type: 'checkbox' },
+        { key: 'askPhone', label: 'Ask for Phone', type: 'checkbox' },
+        { key: 'askEmail', label: 'Ask for Email', type: 'checkbox' },
+        { key: 'askService', label: 'Ask for Service Interest', type: 'checkbox' },
+        { key: 'askNeeds', label: 'Ask about Needs', type: 'checkbox' },
+        { key: 'askUrgency', label: 'Ask about Urgency', type: 'checkbox' }
+      ];
+      fields.forEach(f => {
+        const val = config[f.key] !== undefined ? config[f.key] : (f.type === 'checkbox' ? true : '');
+        html += `<div class="config-row">
+          <label>${f.label}</label>
+          ${f.type === 'checkbox'
+            ? `<input type="checkbox" ${val ? 'checked' : ''} onchange="updateConfig('${f.key}', this.checked)" />`
+            : `<input type="text" value="${val}" onchange="updateConfig('${f.key}', this.value)" />`
+          }
+        </div>`;
+      });
+      document.getElementById('config-form').innerHTML = html;
+    }
+
+    async function updateConfig(key, value) {
+      config[key] = value;
+      await api('/api/admin/' + CLIENT_SLUG + '/config', {
+        method: 'PUT',
+        body: JSON.stringify(config)
+      });
+    }
+
+    // Knowledge base
+    async function loadKnowledge() {
+      const kb = await api('/api/client/' + CLIENT_SLUG + '/knowledge');
+      if (kb.length === 0) {
+        document.getElementById('kb-list').innerHTML = '<div class="empty">No knowledge base entries yet. Add your first one above!</div>';
+        return;
+      }
+      let html = '';
+      kb.forEach(k => {
+        html += `<div class="kb-item">
+          <div>
+            <div class="q">❓ ${k.question}</div>
+            <div class="a">${k.answer}</div>
+          </div>
+          <button class="btn btn-danger btn-sm" onclick="deleteKnowledge(${k.id})">Delete</button>
+        </div>`;
+      });
+      document.getElementById('kb-list').innerHTML = html;
+    }
+
+    async function addKnowledge() {
+      const q = document.getElementById('kb-question').value.trim();
+      const a = document.getElementById('kb-answer').value.trim();
+      if (!q || !a) return alert('Please enter both a question and answer.');
+      await api('/api/admin/' + CLIENT_SLUG + '/knowledge', {
+        method: 'POST',
+        body: JSON.stringify({ question: q, answer: a })
+      });
+      document.getElementById('kb-question').value = '';
+      document.getElementById('kb-answer').value = '';
+      loadKnowledge();
+    }
+
+    async function deleteKnowledge(id) {
+      if (!confirm('Delete this entry?')) return;
+      await api('/api/admin/' + CLIENT_SLUG + '/knowledge/' + id, { method: 'DELETE' });
+      loadKnowledge();
+    }
+
+    // Initial load
+    loadLeads();
+    loadAppointments();
+    loadConfig();
+    loadKnowledge();
+
+    // Auto-refresh every 30 seconds
+    setInterval(() => { loadLeads(); loadAppointments(); }, 30000);
+  </script>
+</body>
+</html>
